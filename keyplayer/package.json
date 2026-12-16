@@ -1,0 +1,26 @@
+{
+  "name": "@javaopen/keyplayer",
+  "version": "0.1.0",
+  "description": "YAML-first keyword-driven browser testing with Playwright",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "publishConfig": { "access": "public" },
+  "bin": { "keyplayer": "./dist/cli.js" },
+  "files": ["dist", "README.md", "docs", "samples"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/cli.js",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@playwright/test": "^1.64.0",
+    "commander": "^13.1.0",
+    "exceljs": "npm:@andreeewill/exceljs@^6.0.2",
+    "yaml": "^2.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "typescript": "^5.8.2"
+  }
+}

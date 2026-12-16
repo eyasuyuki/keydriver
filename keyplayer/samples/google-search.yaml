@@ -1,0 +1,28 @@
+name: Google search sample (adapted from Google検索.xlsx)
+browser: chromium
+baseURL: https://www.google.com
+trace: true
+sections:
+  - name: Google検索
+    steps:
+      - keyword: goto
+        target: /
+      - keyword: screenshot
+      - keyword: fill
+        locator: { by: css, value: 'input[name="q"]' }
+        value: サルゲッチュ
+      - keyword: screenshot
+        locator: { by: css, value: 'input[name="q"]' }
+      - keyword: expectVisible
+        locator: { by: css, value: 'input[name="btnK"]' }
+      - keyword: expectEnabled
+        locator: { by: css, value: 'input[name="btnK"]' }
+      - keyword: press
+        locator: { by: css, value: 'input[name="q"]' }
+        value: Enter
+      - keyword: expectText
+        locator: { by: css, value: title }
+        expected: サルゲッチュ
+        matcher: contains
+      - keyword: screenshot
+        value: fullPage

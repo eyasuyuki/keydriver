@@ -1,0 +1,21 @@
+name: Conference form sample (adapted from stac2022.xlsx)
+browser: chromium
+baseURL: https://docs.google.com
+sections:
+  - name: Conference form
+    steps:
+      - keyword: goto
+        target: /forms/d/e/1FAIpQLSclEMBb_nMnzTYTi5bvlwxFkmwxi2lrC8qoxaHLcA5fhahSOg/viewform
+      - keyword: fill
+        locator: { by: xpath, value: '//*[@id="mG61Hd"]/div[2]/div/div[2]/div[1]/div/div/div[2]/div/div[1]/div/div[1]/input' }
+        value: サンプル発表者
+      - keyword: fill
+        locator: { by: label, value: メールアドレス }
+        value: speaker@example.invalid
+      - keyword: fill
+        locator: { by: label, value: 発表タイトル }
+        value: キーワード駆動テスト
+      - keyword: fill
+        locator: { by: label, value: 内容(概要) }
+        value: サンプル用の概要です。
+      - keyword: screenshot

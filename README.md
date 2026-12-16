@@ -3,6 +3,8 @@ Keydriver
 
 Keyword driven "like" testing tool.
 
+The TypeScript successor, **KeyPlayer**, is being developed separately under [`keyplayer/`](keyplayer/README.md). It uses Playwright and YAML, while retaining an adapter for the existing `.xlsx` keyword files.
+
 # Applicable JDK version
 
 JDK 11
