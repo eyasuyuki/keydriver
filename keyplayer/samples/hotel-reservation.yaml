@@ -1,0 +1,35 @@
+name: Hotel reservation sample (adapted from HotelReservation.xlsx)
+browser: chromium
+baseURL: http://example.selenium.jp/reserveApp_Renewal/
+sections:
+  - name: Reservation
+    steps:
+      - keyword: goto
+        target: /
+      - keyword: selectOption
+        locator: { by: css, value: '#reserve_term' }
+        value: '3'
+      - keyword: selectOption
+        locator: { by: css, value: '#headcount' }
+        value: '2'
+      - keyword: check
+        locator: { by: css, value: '#breakfast_on' }
+      - keyword: check
+        locator: { by: css, value: '#plan_b' }
+      - keyword: fill
+        locator: { by: css, value: '#guestname' }
+        value: サンプル利用者
+      - keyword: clear
+        locator: { by: css, value: '#datePick' }
+      - keyword: click
+        locator: { by: css, value: '#agree_and_goto_next' }
+      - keyword: expectText
+        locator: { by: css, value: '#dayscount' }
+        expected: '3'
+      - keyword: expectText
+        locator: { by: css, value: '#hc' }
+        expected: '2'
+      - keyword: expectText
+        locator: { by: css, value: '#gname' }
+        expected: サンプル利用者
+      - keyword: screenshot
